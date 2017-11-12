@@ -143,4 +143,10 @@ Image-hifiberry-amp.dtbo                                                 rpi-bas
 Image-hifiberry-dac.dtbo                                                 rpi-basic-image-raspberrypi3-64.tar.bz2
 ```
 
-Jump to [SD Card Setup](wiki/PrepareSdCard)
+5. Copy Images and device tree down to `/tftpboot`
+```
+cp tmp/deployimages/raspberrypi3-64/Image /tftpboot/
+cp tmp/deployimages/raspberrypi3-64/Image-bcm2710-rpi-3-b.dtb /tftpboot/
+```
+
+Jump to [SD Card Setup](wiki/PrepareSdCard) to get the raspberry pi booting with our new image.

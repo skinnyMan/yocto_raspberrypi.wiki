@@ -27,3 +27,13 @@ cd firmware
 cp boot/{bootcode.bin,fixup.dat,start.elf} /mnt/sdc1
 sync
 ```
+
+Next we'll copy over the new `u-boot.bin` over to `/mnt/sdc1/`
+```
+cd ~/git/poky/build/tmp/deploy/images/raspberrypi3-64/u-boot.bin /mnt/sdc1/kernel8.img
+```
+
+Next we'll extract the new filesystem to `/mnt/sdc2/`
+```
+sudo tar -xvf rpi-basic-image-raspberrypi3-64.tar.bz2 -C /mnt/sdc2 
+```
