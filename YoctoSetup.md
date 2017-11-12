@@ -1,5 +1,21 @@
 # Setup Yocto
 
+## Setup Environment
+
+1. Install required software
+```
+sudo apt-get install -y chrpath gawk texinfo git
+```
+We'll place our git directory in our home directory, this guide assumes all repos will be placed here.
+
+```
+cd ~
+mkdir git
+cd git
+```
+
+
+
 ## Get the source code...
 
 1. Clone the yocto git repo, we'll be using version 2.2 also known as Morty.
@@ -16,6 +32,13 @@ git checkout tags/yocto-2.2.2 -b morty_2.2.2
 ```
 git clone  http://git.yoctoproject.org/cgit.cgi/meta-raspberrypi/
 cd meta-raspberrypi
+git checkout morty
+```
+
+3. There is also a dependency on meta-python which is part of openembedded.
+```
+git clone git@github.com:openembedded/meta-openembedded.git
+cd meta-openembedded
 git checkout morty
 ```
 Note the checkout of the morty branch, allowing the meta-raspberrypi version to match the yocto version.
@@ -40,6 +63,9 @@ BBLAYERS ?= " \
   /home/adiaz004/git/poky/meta-poky \
   /home/adiaz004/git/poky/meta-yocto-bsp \
   /home/adiaz004/git/poky/meta-raspberrypi \
+  /home/adiaz004/git/poky/meta-openembedded/meta-python \
+  /home/adiaz004/git/poky/meta-openembedded/meta-oe \
+
   "
 
 ```
@@ -52,18 +78,31 @@ Edit the `conf/local.conf` file
 vim  conf/local.conf
 ```
 
-Add the following lines to the file.
+Modify the `MACHINE` tagrget to `raspberrypi3-64`
 
 ```
 MACHINE ??= "raspberrypi3-64"
 GPU_MEM = "16"
 IMAGE_INSTALL_append = " connman connman-client "
 ```
+and add the following lines to the end of the file.
+```
+BB_NUMBER_THREADS ?= "${@bb.utils.cpu_count()}"
+PARALLEL_MAKE ?= "-j ${@bb.utils.cpu_count()}"
+
+```
 The first line tells Yocto to build a 64 bit image for the raspberry pi 3.
 The second line defines the GPU memory in MegaBytes.
 The third line will include the command line network manager in the image.
 
-3. Build the image
+3. Build the images
+
+First we'll create the U-Boot bootloader
+```
+bitbake uboot
+```
+
+Next we'll create the actual linux distro
 
 ```
 bitbake rpi-basic-image
