@@ -142,3 +142,5 @@ Image-bcm2837-rpi-3-b.dtb                                                rpi-bas
 Image-hifiberry-amp.dtbo                                                 rpi-basic-image-raspberrypi3-64.rpi-sdimg
 Image-hifiberry-dac.dtbo                                                 rpi-basic-image-raspberrypi3-64.tar.bz2
 ```
+
+Jump to [SD Card Setup](wiki/PrepareSdCard)

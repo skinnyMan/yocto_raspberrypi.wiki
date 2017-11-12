@@ -5,8 +5,7 @@ This README will server as a guide to using the Yocto Project to build and boot 
 
 This guide is a WIP and not yet complete!
 
-1. [Environement Setup](wiki/EnvironmentSetup)
-2. [Das U-Boot Setup](wiki/UbootSetup)
-3. [Prepare SD Card](wiki/PrepareSdCard)
-4. [Setup Yocto](wiki/YoctoSetup)
-5. [Setup SDK](/wiki/Sdk)
+1. [Das U-Boot Setup](wiki/UbootSetup)
+2. [Prepare SD Card](wiki/PrepareSdCard)
+3. [Setup Yocto](wiki/YoctoSetup)
+4. [Setup SDK](/wiki/Sdk)
