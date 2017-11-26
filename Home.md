@@ -8,4 +8,4 @@ This guide is a WIP and not yet complete!
 1. [Das U-Boot Setup](wiki/UbootSetup)
 2. [Prepare SD Card](wiki/PrepareSdCard)
 3. [Setup Yocto](wiki/YoctoSetup)
-4. [Setup SDK](/wiki/Sdk)
+4. [Setup SDK](wiki/Sdk)
