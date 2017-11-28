@@ -1,10 +1,13 @@
 ## Setup SD Card
 
 ```
-sudo parted -s /dev/sdc1
-mklabel msdos
-mkpart primary fat32 1M 30M
+sudo parted -s /dev/sdc1 \
+mklabel msdos \
+mkpart primary fat32 1M 30M \
 mkpart primary ext4 30M 100%
+
+sudo mkfs.vfat /dev/sdx1
+sudo mkfs.ext4 /dev/sdx2
 ```
 
 ## Mount new partitions
